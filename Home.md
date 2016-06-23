@@ -1,6 +1,6 @@
 ## Tiny DNF for Package Management
 
-On Photon OS, Tiny DN is the default package manager for installing new packages. This document explains how to use tdnf when it is running on Photon OS. 
+On Photon OS, Tiny DNF is the default package manager for installing new packages. This document explains how to use tdnf when it is running on Photon OS. 
 
 If, however, you have installed tdnf on a Linux distribution other than Photon OS, most of the commands and options should work in the same way, with the exception of the repository locations. You will have to set up your own repository; see the section near the end of this document on adding a new repository. A quick solution is to download and install the [Photon OS repository package](https://github.com/vmware/photon/tree/master/SPECS/photon-repos) from the Photon OS GitHub site. 
 
