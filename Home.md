@@ -2,7 +2,7 @@
 
 On Photon OS, Tiny DNF is the default package manager for installing new packages. This document explains how to use tdnf when it is running on Photon OS. 
 
-If, however, you have installed tdnf on a Linux distribution other than Photon OS, most of the commands and options should work in the same way, with the exception of the repository locations. You will have to set up your own repository; see the section near the end of this document on adding a new repository. A quick solution is to download the Photon OS repository package--named photon-repos--from the [Photon OS Bintray site](https://bintray.com/vmware/photon) and install it. 
+If, however, you have installed tdnf on a Linux distribution other than Photon OS, most of the commands and options should work in the same way, with the exception of the repository locations. You will have to set up your own repository; see the section near the end of this document on adding a new repository. A quick solution is to download the Photon OS repository package--named `photon-repos`--from the [Photon OS Bintray site](https://bintray.com/vmware/photon) and install it. 
 
 Tdnf is a C implementation of DNF package manager. The standard syntax for tdnf commands is the same as that for DNF: 
 
