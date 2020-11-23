@@ -325,7 +325,7 @@ The `baseurl` is a URL for the repository's repodata directory. For a repository
 
 	baseurl=file:///server/repo/
 
-The `gpgcheck` setting specifies whether to check the GPG signature. The `gpgkey` setting furnishes the URL for the repository's ASCII-armored GPG key file. Tdnf uses the GPG key to verify a package if its key has not been imported into the RPM database.
+The `gpgcheck` setting specifies whether to check the GPG signature. The `gpgkey` setting furnishes the URL for the repository's ASCII-armored GPG key file. Tdnf uses the GPG key to verify a package if its key has not been imported into the RPM database. `gpgkey` can be a local `file://` URL, or a remote URL for the `http`, `https`, `ftp` and `ftps` protocols. Note that the `http` and `ftp` protocols are not secure, and if possible the secure protocols `https` or `ftps` should be used. Multiple keys can be specified separated by spaces.
 
 The `enabled` setting tells tdnf whether to poll the repository. If `enabled` is set to `1`, tdnf polls it; if it is set to `0`, tdnf ignores it. 
 
