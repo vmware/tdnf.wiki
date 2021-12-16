@@ -13,10 +13,6 @@ You can view its help information like this:
 	tdnf --help
 	tdnf -h
 
-In the minimal version of Photon OS, tdnf serves as the sole package manager to streamline the operating system. The full version of Photon OS includes yum, a common utility that checks for, downloads, and automatically installs RPM packages. On the minimal version of Photon OS, you can install yum by using tdnf if you are unconcerned with the size of the operating system: 
-
-	tdnf install yum
-
 ### Configuration Files and Repositories
 
 The main configuration files reside in `/etc/tdnf/tdnf.conf`. The configuration file looks like this: 
