@@ -37,4 +37,32 @@ Type: **boolean**
 Determines whether packages will be checked for their gpg signature.
 
 ## installonly_limit
+Type: integer
 
+**Currently not implemented!**
+
+Number of concurrently install only packages.
+
+## keepcache
+
+Type: boolean
+
+Whether to keep downloaded packages after installation. Default is `false`.
+
+## maxstringlen
+
+## minversions
+
+## noplugins
+
+## pluginpath
+
+## pluginconfpath
+
+## proxy
+
+## proxy_password
+
+## proxy_username
+
+## 
