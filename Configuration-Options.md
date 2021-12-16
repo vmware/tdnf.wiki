@@ -1,0 +1,40 @@
+# Configuration Options
+
+The config file resides in `/etc/tdnf/tdnf.conf`. A typical configuration looks like this:
+```
+[main]
+gpgcheck=1
+installonly_limit=3
+clean_requirements_on_remove=true
+repodir=/etc/yum.repos.d
+cachedir=/var/cache/tdnf
+```
+
+## cachedir
+Type: **string**
+
+The location of the cache directory. This is the directory where metadata are stored, and RPMs will be temporarily stored when they are downloaded.
+
+## clean_requirements_on_remove
+Type: **boolean**
+
+**Currently not implemented!**
+
+Determines whether automatically installed dependencies will also be removed when a package is removed.
+
+## distroarchpkg
+
+## distroverpkg
+
+## excludepkgs
+Type: **list**
+
+List of packages to excluded from any operations. Packages in this list will not be installed, updated or downgraded.
+
+## gpgcheck
+Type: **boolean**
+
+Determines whether packages will be checked for their gpg signature.
+
+## installonly_limit
+
