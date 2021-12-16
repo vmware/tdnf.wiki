@@ -29,7 +29,7 @@ Determines whether automatically installed dependencies will also be removed whe
 ## excludepkgs
 Type: **list**
 
-List of packages to excluded from any operations. Packages in this list will not be installed, updated or downgraded.
+List of packages to be excluded from any operations. Packages in this list will not be installed, updated or downgraded.
 
 ## gpgcheck
 Type: **boolean**
@@ -66,6 +66,6 @@ Whether to keep downloaded packages after installation. Default is `false`.
 ## proxy_username
 
 ## repodir
-Type: string
+Type: **string**
 
 The location where the `.repo` files reside. Typically this is `/etc/yum.repos.d`.
