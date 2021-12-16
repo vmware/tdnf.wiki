@@ -2,7 +2,7 @@
 
 On Photon OS, Tiny DNF is the default package manager for installing new packages. This document explains how to use tdnf when it is running on Photon OS. 
 
-If, however, you have installed tdnf on a Linux distribution other than Photon OS, most of the commands and options should work in the same way, with the exception of the repository locations. You will have to set up your own repository; see the section near the end of this document on adding a new repository. A quick solution is to download the Photon OS repository package--named `photon-repos`--from the [Photon OS Bintray site](https://bintray.com/vmware/photon) and install it. 
+If, however, you have installed tdnf on a Linux distribution other than Photon OS, most of the commands and options should work in the same way, with the exception of the repository locations. You will have to set up your own repository; see the section near the end of this document on adding a new repository. A quick solution is to download the Photon OS repository package--named `photon-repos`--from the [Photon OS packages site](https://packages.vmware.com/photon/) and install it. 
 
 Tdnf is a C implementation of DNF package manager. The standard syntax for tdnf commands is the same as that for DNF: 
 
@@ -19,7 +19,7 @@ In the minimal version of Photon OS, tdnf serves as the sole package manager to 
 
 ### Configuration Files and Repositories
 
-The main configuration files reside in /etc/tdnf/tdnf.conf. The configuration file looks like this: 
+The main configuration files reside in `/etc/tdnf/tdnf.conf`. The configuration file looks like this: 
 
 	cat /etc/tdnf/tdnf.conf
 	[main]
@@ -29,9 +29,9 @@ The main configuration files reside in /etc/tdnf/tdnf.conf. The configuration fi
 	repodir=/etc/yum.repos.d
 	cachedir=/var/cache/tdnf
 
-The cache files for data and metadata reside in /var/cache/tdnf. 
+The cache files for data and metadata reside in `/var/cache/tdnf`. 
 
-The repositories appear in /etc/yum.repos.d/ with `.repo` file extensions:
+The repositories appear in `/etc/yum.repos.d/ with` `.repo` file extensions:
 
 	ls /etc/yum.repos.d/
 	lightwave.repo
@@ -49,7 +49,7 @@ You can list the the repositories by using the tdnf repolist command. Tdnf filte
 	photon-extras       VMware Photon Extras 1.0(x86_64)        enabled
 	photon              VMware Photon Linux 1.0(x86_64)         enabled
 
-The photon-iso.repo, however, does not appear in the list of repositories because it is unavailable on the virtual machine from which these examples are taken. Photon-iso.repo is the default repository; it points to /media/cdrom. The contents of photon-iso.repo look like this: 
+The `photon-iso.repo`, however, does not appear in the list of repositories because it is unavailable on the virtual machine from which these examples are taken. Photon-iso.repo is the default repository; it points to `/media/cdrom`. The contents of `photon-iso.repo` look like this: 
 
 	cat /etc/yum.repos.d/photon-iso.repo
 	[photon-iso]
@@ -81,7 +81,7 @@ The command purges the repository data from the cache:
 
 ### Options for Commands
 
-You can add the following options to tdnf commands. If the option to override a configuration is unavailable in a command, consider adding it to the configuration file, /etc/tdnf/tdnf.conf.
+You can add the following options to tdnf commands. If the option to override a configuration is unavailable in a command, consider adding it to the configuration file, `/etc/tdnf/tdnf.conf`.
 
 	OPTION 					DESCRIPTION
 	--allowerasing 			Allow erasing of installed packages to resolve dependencies
@@ -229,7 +229,7 @@ The list of packages might be long. To more easily view it, you can concatenate 
 
 	Total installed size: 210.15 M
 
-**remove**: This command removes a package. When removing a package, tdnf by default also removes dependencies that are no longer used if they were was installed by tdnf as a dependency without being explicitly requested by a user. You can modify the dependency removal by changing the `clean_requirements_on_remove` option in /etc/tdnf/tdnf.conf to `false`. 
+**remove**: This command removes a package. When removing a package, tdnf by default also removes dependencies that are no longer used if they were was installed by tdnf as a dependency without being explicitly requested by a user. You can modify the dependency removal by changing the `clean_requirements_on_remove` option in `/etc/tdnf/tdnf.conf` to `false`. 
 
 	tdnf remove packagename
 
@@ -295,11 +295,11 @@ The commands and options of tdnf are, at present, a subset of those of dnf. For 
 
 ### Adding a New Repository
 
-With Photon OS, you can add a new repository from which tdnf installs packages. To do so, you create a repository configuration file with a `.repo` extension and place it in /etc/yum.repos.d. The repository can be on either the Internet or a local server containing your in-house applications. 
+With Photon OS, you can add a new repository from which tdnf installs packages. To do so, you create a repository configuration file with a `.repo` extension and place it in `/etc/yum.repos.d`. The repository can be on either the Internet or a local server containing your in-house applications. 
 
 Be careful if you add a repository that's on the Internet: Installing packages from untrusted or unverified sources might put the security, stability, or compatibility of your system at risk. It might also make your system harder to maintain.  
 
-On Photon OS, the existing repositories appear in /etc/yum.repos.d:
+On Photon OS, the existing repositories appear in `/etc/yum.repos.d`:
 
 	ls /etc/yum.repos.d/
 	lightwave.repo
