@@ -65,4 +65,7 @@ Whether to keep downloaded packages after installation. Default is `false`.
 
 ## proxy_username
 
-## 
+## repodir
+Type: string
+
+The location where the `.repo` files reside. Typically this is `/etc/yum.repos.d`.
