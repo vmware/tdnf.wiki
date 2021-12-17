@@ -1,6 +1,6 @@
-# Repo Configuration
+# Repository Configuration
 
-The config file resides in `/etc/yum.repos.d` unless otherwise configured. A typical repo file looks like this:
+The repository config file resides in `/etc/yum.repos.d` unless otherwise configured. A typical repo file looks like this:
 ```
 [photon-release]
 name=VMware Photon Linux $releasever ($basearch)
