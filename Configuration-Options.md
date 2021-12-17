@@ -53,18 +53,18 @@ Default: `false`
 Determines whether packages will be checked for their gpg signature.
 
 ## installonly_limit
-Type: integer
+Type: **integer**
 
 **Currently not implemented!**
 
 Number of concurrently install only packages.
 
 ## keepcache
-Type: boolean
+Type: **boolean**
 
 Default: `false`
 
-Whether to keep downloaded packages after installation. Default is `false`.
+Whether to keep downloaded packages after installation.
 
 ## maxstringlen
 
