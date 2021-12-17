@@ -66,12 +66,16 @@ Default: `false`
 
 Whether to keep downloaded packages after installation.
 
-## maxstringlen
-
 ## minversions
 Type: **list**
 
 Default: none
+
+List of packages with versions. Packages will never be downgraded below that version. Example: `minversions=tdnf=3.1.5 foo=1.2.3`. This can also be configured with files in the directory `minversions.d` in the same directory as the config file (so usually `/etc/tdf/minversions.d`), with the the extension `.conf`. Example:
+```
+mkdir -p /etc/tdf/minversions.d
+echo tdnf=3.1.5 > /etc/tdf/minversions.d/tdnf.conf
+```
 
 ## noplugins
 
@@ -88,4 +92,6 @@ Default: none
 ## repodir
 Type: **string**
 
-The location where the `.repo` files reside. Typically this is `/etc/yum.repos.d`.
+Default: `/etc/yum.repos.d`
+
+The location where the `.repo` files reside.
