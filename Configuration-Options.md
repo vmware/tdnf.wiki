@@ -79,15 +79,42 @@ echo tdnf=3.1.5 > /etc/tdf/minversions.d/tdnf.conf
 
 ## noplugins
 
+If set, plugins are disabled.
+
 ## pluginpath
+Type: **string**
+
+Default: `/usr/lib/tdnf-plugins` (or modified on build time with SYSTEM_LIBDIR)
+
+The path for plugins.
 
 ## pluginconfpath
+Type: **string**
+
+Default: `/etc/tdnf/pluginconf.d`
+
+Path for the plugin configurations.
 
 ## proxy
+Type: **string**
+
+Default: none
+
+Set this to a proxy, if any.
 
 ## proxy_password
+Type: **string**
+
+Default: none
+
+The proxy password, if any.
 
 ## proxy_username
+Type: **string**
+
+Default: none
+
+The proxy user name, if any.
 
 ## repodir
 Type: **string**
