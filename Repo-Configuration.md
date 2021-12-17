@@ -42,3 +42,89 @@ Type: **list**
 Default: none
 
 A list of URLs to the gpg keys. These will be downloaded if they are not on the system already. For URLs, allowed protocols are `http:`, `https:`, `ftp:`, `ftps:` and `file:`.
+
+## metalink
+Type: **string**
+
+Default: none
+
+The URL of a metalink for the repository.
+
+## metadata_expire
+Type: **integer**
+
+Default: 172800 (2 days)
+
+The maximum age for the downloaded metadata in seconds. If older, metadata will be refreshed on the next action that requires them.
+
+## minrate
+Type: **integer**
+
+Default: 0
+
+## name
+Type: **string**
+
+Default: none
+
+A user friendly name for the repository.
+
+## password
+Type: **string**
+
+Default: none
+
+The password for the repo, if required.
+
+## priority
+Type: **integer**
+
+Default: 50
+
+The priority for the repository. Repositories will be ordered using this number, and those with a lower number will be preferred.
+
+## retries
+Type: **integer**
+
+Default: 10
+
+How many times tdnf will retry a download on failure.
+
+## skip_if_unavailable
+Type: **boolean**
+
+Default: false
+
+If the repository is not reachable and this is set tdnf will skip it.
+
+## sslcacert
+Type: **string**
+
+Default: none
+
+## sslclientcert
+Type: **string**
+
+Default: none
+
+## sslclientkey
+Type: **string**
+
+Default: none
+
+## sslverify
+Type: **boolean**
+
+Default: true
+
+Whether to perform SSL verification.
+
+## throttle
+Type: integer
+
+Default: 0
+
+## username
+Type: **string**
+
+The username for the repo, if required.
