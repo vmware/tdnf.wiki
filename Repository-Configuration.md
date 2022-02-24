@@ -97,6 +97,16 @@ Default: false
 
 If the repository is not reachable and this is set tdnf will skip it.
 
+## skip_md_filelists, skip_md_other, skip_md_updateinfo
+Type: **boolean**
+
+Default: false
+
+Skip downloading metadata parts. This will affect download and processing times when the cache is refreshed, especially for repositories with lots of packages. However, there are some drawbacks:
+* `skip_md_filelists=1` will disable downloading file data, that is complete lists of files in all packages. This will affect `repoquery` queries for files.
+* `skip_md_other=1` will disable download of misc data, mainly changelog data of packages. This will affect `repoquery` queries for changelogs.
+* `skip_md_updateinfo=1` will disable downloading update info data, affecting the output of the `updateinfo` command.
+
 ## sslcacert
 Type: **string**
 
