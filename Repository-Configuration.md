@@ -134,6 +134,13 @@ Type: integer
 
 Default: 0
 
+## timeout
+Type: integer
+
+Default: 0
+
+Timeout for downloads. The default is 0 which means to never time out, see https://curl.se/libcurl/c/CURLOPT_TIMEOUT.html . However, the underlying systems calls may have their own timeouts and return with an error.
+
 ## username
 Type: **string**
 
