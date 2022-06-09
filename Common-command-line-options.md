@@ -50,6 +50,10 @@ Packages will be installed relative to this directory.
 
 Unless specified with `-c` or `--config`, tdnf will use the configuration file under this directory in `etc/tdnf/tdnf.conf` if present, otherwise it uses the file `/etc/tdnf/tdnf.conf` in the host. Similar for the repository configurations. The cache directory will be relative to the installroot and created if necessary.
 
+## --json, -j
+
+Output information in json format. Calling tdnf with its alias `tdnfj` makes it behave as if called with `tdnf -j -y`.
+
 ## --nogpgcheck
 
 Do not verify gpg signatures of packages.
