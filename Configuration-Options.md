@@ -22,7 +22,7 @@ Type: **boolean**
 
 Default: `false`
 
-**Currently not implemented!**
+Implemented since 3.3.1.
 
 Determines whether automatically installed dependencies will also be removed when a package is removed.
 
