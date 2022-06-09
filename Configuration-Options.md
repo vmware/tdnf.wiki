@@ -122,3 +122,22 @@ Type: **string**
 Default: `/etc/yum.repos.d`
 
 The location where the `.repo` files reside.
+
+# Configuration in sub directories
+
+There are also configurations in sub directories under `/etc/tdnf`.
+
+## Package Locks
+
+Package locks are configured in `/etc/tdnf/locks.d`. There can be multiple files with multiple lines each with one package name per line.
+
+A "locked" package can not be removed, upgraded or downgraded. It has no effect when it is not installed, and can be installed. After it is installed however it will be locked.
+
+## Minimal Versions
+
+Minimal versions are configured in `/etc/tdnf/minversions.d`. There can be multiple files with multiple lines each with one package spec name per line. The package spec must include a version, seprated from the name with `=``. Example:
+```
+# cat /etc/tdnf/minversions.d/rpm.conf 
+rpm-libs=4.16.1.3-1
+```
+This can be configured in the main configuration file as well, see [minversions](#minversions).
