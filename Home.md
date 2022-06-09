@@ -102,6 +102,8 @@ Here is an example that adds the short form of the `assumeyes` option to the ins
 
 ### Commands
 
+**autoremove**: Remove a package with its dependencies. This is similar to the `erase`/`remove` command, but will also remove packages that are no longer needed for this package, regardless of the `clean_requirements_on_remove` option.
+
 **check-local**: This command resolves dependencies by using the local RPMs to help check RPMs for quality assurance before publishing them. To check RPMs with this command, you must create a local directory and place your RPMs in it. The command, which includes no options, takes the path to the local directory containing the RPMs as its argument. The command does not, however, recursively parse directories; it checks the RPMs only in the directory that you specify. For example, after creating a directory named `/tmp/myrpms` and placing your RPMs in it, you can run the following command to check them:  
 
 	tdnf check-local /tmp/myrpms
