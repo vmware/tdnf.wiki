@@ -223,6 +223,51 @@ List all files of selected packages.
 
 List specified dependencies.
 
+## reoposync
+
+This synchronizes a remote repository with a local one. By default, all packages will be downloaded to a local directory, unless they already exist. Optionally, metadata will be downloaded as well.
+
+The command understands these options:
+
+### --delete
+
+remove old package that are not part of the repository any more
+### --download-metadata
+
+download metadata as well. The directory can be used as a repository after download.
+
+### --gpgcheck
+
+check the gpg signature. If invalid, the package will be deleted.
+### --norepopath
+
+no subdirectory with the repo name will be created. This option is only valid if there is more than one repository configured. It is also incompatible with the `--delete` option to prevent accidentally deleting unrelated packages.
+
+### --urls
+
+instead of downloading, the URLs of all files will be printed to `stdout`.
+
+### --download-path
+
+by default, files will be downloaded relative to the current directory. With this option another directory can be specified.
+
+### --metadata-path
+
+download metadata to another directory
+
+### --arch
+
+download specific architectures (can be given repeatedly)
+
+### --source
+
+download only source packages, same as `--arch src`. Incompatible with the `--arch` option. 
+
+### --newest-only
+
+download latest versions only
+
+
 ## remove
 
 Same as [erase](#erase).
