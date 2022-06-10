@@ -91,7 +91,7 @@ When removing a package, tdnf by default does not remove dependencies that are n
 
 ## info
 
-This command displays information about packages. It can take the name of a package. Or it can take one of the following arguments: all, available, installed, extras, obsoletes, recent, upgrades. Examples: 
+This command displays information about packages. It takes the same arguments as the #list command, but displays more information. Examples: 
 
 	tdnf info ruby
 	tdnf info obsoletes
@@ -111,14 +111,13 @@ You can also install multiple packages:
 
 ## list
 
-This command lists the packages of the package that you specify as the argument. The command can take one of the following arguments: all, available, installed, extras, obsoletes, recent, upgrades. 
+This command lists the packages of the package that you specify as the argument. The command can take one of the following arguments: `all`, `available`, `installed`, `extras`, `obsoletes`, `recent`, `upgrades`. These can also be given as options, for example `--upgrades`.
 
 	tdnf list updates
 
-The list of packages might be long. To more easily view it, you can concatenate it into a text file, and then open the text file in a text editor: 
+The list of packages might be long. To more easily view it, you can pipe it to a pager, for example `less`:
 
-	tdnf list all > pkgs.txt
-	vi pkgs.txt
+	tdnf list --all | less
 
 ## makecache
 
