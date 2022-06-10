@@ -152,6 +152,77 @@ This command reinstalls the packages that you specify. If some packages are unav
 
 	Total installed size: 210.15 M
 
+## repoquery
+
+The `repoquery` command allows you to query packages from the repositories and installed packages with different criteria and output options. It can take multiple package specs as arguments. Examples:
+
+```
+$ tdnf repoquery vim 
+vim-8.2.4925-1.ph4.aarch64
+vim-8.2.1361-1.ph4.aarch64
+
+$ tdnf repoquery vim*
+vim-8.2.4925-1.ph4.aarch64
+vim-8.2.1361-1.ph4.aarch64
+vim-extra-8.2.4925-1.ph4.aarch64
+vim-extra-8.2.1361-1.ph4.aarch64
+
+$ tdnf repoquery --installed vim
+vim-8.2.4925-1.ph4.aarch64
+
+$ tdnf repoquery --requires vim
+ld-linux-aarch64.so.1()(64bit)
+ld-linux-aarch64.so.1(GLIBC_2.17)(64bit)
+libc.so.6(GLIBC_2.17)(64bit)
+...
+```
+
+There are two groups of options: "select" and "query" options. The former filters the list of packages, the latter controls what is displayed.
+
+### select options
+
+#### --available
+
+Show available packages, that is packages that are in the repositories.
+
+#### --duplicates
+
+Show duplicate installed packages.
+
+#### --extras
+
+Show packages that are installed but not in any repositories.
+
+#### --file _file_
+
+Show packages that own the specified file.
+
+#### --installed
+
+Show installed packages
+
+#### --whatdepends, --whatenhances, --whatobsoletes, --whatprovides, --whatrecommends, whatrequires, --whatsuggests, --whatsupplements capability
+
+Show packages that have the specified dependency on `capability`. Example:
+```
+$ tdnf repoquery --whatrequires vim
+minimal-0.1-6.ph4.aarch64
+vim-extra-8.2.4925-1.ph4.aarch64
+minimal-0.1-4.ph4.aarch64
+```
+
+### Query Options
+
+By default the selected packages will be listed. The output can be changed with these options:
+
+#### --list
+
+List all files of selected packages.
+
+#### --depends, --enhances, --obsoletes, --provides, --recommends, requires, requires-pre, --suggests, --supplements
+
+List specified dependencies.
+
 ## remove
 
 Same as [erase](#erase).
