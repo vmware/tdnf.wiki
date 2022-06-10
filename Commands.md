@@ -91,7 +91,7 @@ When removing a package, tdnf by default does not remove dependencies that are n
 
 ## info
 
-This command displays information about packages. It takes the same arguments as the #list command, but displays more information. Examples: 
+This command displays information about packages. It takes the same arguments as the [list](#list) command, but displays more information. Examples: 
 
 	tdnf info ruby
 	tdnf info obsoletes
