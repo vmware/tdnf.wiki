@@ -95,7 +95,9 @@ This command displays information about packages. It can take the name of a pack
 	tdnf info obsoletes
 	tdnf info upgrades
 
-**install**: This command takes the name of a package as its argument. It then installs the package and its dependencies. Examples: 
+## install
+
+This command takes the name of a package as its argument. It then installs the package and its dependencies. Examples: 
 
 	tdnf install kubernetes
 
