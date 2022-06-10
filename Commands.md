@@ -87,6 +87,8 @@ You can also erase multiple packages:
 
 	tdnf erase docker cloud-init
 
+When removing a package, tdnf by default does not remove dependencies that are no longer used if they were was installed by tdnf as a dependency. You can modify the dependency removal by changing the `clean_requirements_on_remove` option in `/etc/tdnf/tdnf.conf` to `true`, or use the [autoremove](#autoremove) command.
+
 ## info
 
 This command displays information about packages. It can take the name of a package. Or it can take one of the following arguments: all, available, installed, extras, obsoletes, recent, upgrades. Examples: 
@@ -153,9 +155,7 @@ This command reinstalls the packages that you specify. If some packages are unav
 
 ## remove
 
-This command removes a package. When removing a package, tdnf by default also removes dependencies that are no longer used if they were was installed by tdnf as a dependency without being explicitly requested by a user. You can modify the dependency removal by changing the `clean_requirements_on_remove` option in `/etc/tdnf/tdnf.conf` to `false`. 
-
-	tdnf remove packagename
+Same as [erase](#erase).
 
 ## search
 
