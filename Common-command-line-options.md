@@ -20,6 +20,10 @@ Do not download metadata and use the cached metadata instead, even if expired.
 
 Use an alternative configuration file.
 
+## --disableexcludes
+
+Disable excludes, regardless of the `excludes` option in the configuration file.
+
 ## --disablerepo=_pattern_
 
 Disable one or more repositories. Can be set to a `repoid` or a pattern. Can be used together with `--enablerepo`, but is mutually exclusive with `--repo`/`--repoid`. For example: `tdnf --disablerepo=* --enablerepo=photon list`.
@@ -54,6 +58,10 @@ Unless specified with `-c` or `--config`, tdnf will use the configuration file u
 
 Output information in json format. Calling tdnf with its alias `tdnfj` makes it behave as if called with `tdnf -j -y`.
 
+## --noautoremove
+
+Don't automatically remove orphaned dependencies, regardless of the `clean_requirements_on_remove` option.
+
 ## --nogpgcheck
 
 Do not verify gpg signatures of packages.
@@ -69,5 +77,3 @@ Specify the release version of the distribution. By default this will be taken f
 ## --version
 
 Display the tdnf version.
-
-
