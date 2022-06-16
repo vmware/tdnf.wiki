@@ -13,6 +13,13 @@ This command resolves dependencies by using the local RPMs to help check RPMs fo
 	Found 10 packages
 	Check completed without issues
 
+This is the logic:
+* read all packages from the directory and create a temporary internal repository
+* resolve all packages to install all of them (without actually installing)
+
+This will detect internal consistencies, for example conflicting packages, or conflicts with currently installed packages, and dependencies that cannot be satisfied from current configured repositories.
+
+
 ## check-update
 
 This command checks for updates to packages. It takes no arguments. The `tdnf list updates` command performs the same function. Here is an example of the `check update` command: 
