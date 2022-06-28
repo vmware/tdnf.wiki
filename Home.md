@@ -77,7 +77,7 @@ The command purges the repository data from the cache:
 
 ### Options for Commands
 
-See [Common Command Line Options](../Common-command-line-options) for more detailed and complete documentation.
+See [Common Command Line Options](https://github.com/vmware/tdnf/wiki/Common-command-line-options) for more detailed and complete documentation.
 
 You can add the following options to tdnf commands. If the option to override a configuration is unavailable in a command, consider adding it to the configuration file, `/etc/tdnf/tdnf.conf`.
 
