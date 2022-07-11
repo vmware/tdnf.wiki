@@ -30,11 +30,41 @@ This command checks for updates to packages. It takes no arguments. The `tdnf li
 
 ## clean
 
-This command cleans up temporary files, data, and metadata. It takes the argument `all`. Example: 
+This command cleans up temporary files, data, and metadata.
+
+For `tdnf` < 3.4.0 only enabled repositories will be cleaned. For `tdnf` >= 3.4.0 all configured repositories will be cleaned.
+
+It takes sub commands:
+
+### all
+
+cleans up everything
 
 	tdnf clean all
 	Cleaning repos: photon photon-extras photon-updates lightwave
 	Cleaning up everything
+
+The following sub commands are only implemented in `tdnf` >= 3.4.0:
+
+### metadata
+
+Cleans up downlopaded metadata from the repositories
+
+### dbcache
+
+Cleans up generated metadata from libsolv.
+
+### packages
+
+Removed downloaded packages from the cache.
+
+### keys
+
+Removed downloaded keys from the cache.
+
+### expire-cache
+
+Removes the cache expiry marker. This will trigger a download of metadata on the next action that needs them.
 
 ## distro-sync
 
