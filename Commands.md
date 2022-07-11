@@ -96,6 +96,140 @@ You can also erase multiple packages:
 
 When removing a package, tdnf by default does not remove dependencies that are no longer used if they were was installed by tdnf as a dependency. You can modify the dependency removal by changing the `clean_requirements_on_remove` option in `/etc/tdnf/tdnf.conf` to `true`, or use the [autoremove](#autoremove) command.
 
+## history
+Note: only available for `tdnf` >= 3.4.0
+
+Every transaction (commands that install, update or remove packages) will be recorded in a database. The transactions can be rolled back to a past state, or a range of transactions can be undone or redone.
+
+There are five sub commands to the new `history` command:
+
+### history init/update
+
+This will initialize the history database, and should be called just after tdnf is installed. Any altering command (`install`, `erase`, etc) will also initialize the database if it isn't already.
+
+If called when the database is already initialized, this will add a transaction if any package has been added or removed by another application (rpm command) since the last time a transaction was recorded. Otherwise this will have no effect.
+
+The subcommands `init` and `update` are the same, but this may change in the future.
+
+### history list
+
+This lists the history. Also, the command `history` without any sub command will do the same. It understands these options:
+
+`--info` will list the history in more detail, including packages that were added/removed
+`--reverse` will list the history in reverse order
+`--from <id>` and `--to <id>` will list a range of transaction ids.
+
+Example output:
+```
+# tdnf history
+ID   cmd line                                 date/time             +added / -removed
+   1 (set)                                    Thu May 05 2022 19:14 +152 / -0
+   2 -y install less                          Thu May 05 2022 19:14 +1 / -0
+   3 -y install lsof                          Thu May 05 2022 19:18 +2 / -0
+```
+```
+# tdnf history --info --from 2 --to 3
+ID   cmd line                                 date/time             +added / -removed
+   2 -y install less                          Thu May 05 2022 19:14 +1 / -0
+added: less-551-2.ph4.aarch64
+
+   3 -y install lsof                          Thu May 05 2022 19:18 +2 / -0
+added: libtirpc-1.2.6-2.ph4.aarch64, lsof-4.91-1.ph4.aarch64
+```
+
+### history rollback
+
+This will revert to a previous state. The desired state must be specified with `--to`. Example:
+```
+# tdnf history rollback --to 49
+
+Upgrading:
+curl-devel                               aarch64              7.82.0-3.ph4                photon-updates       885.16k 906404
+curl                                     aarch64              7.82.0-3.ph4                photon-updates       256.73k 262896
+...
+
+Total installed size:   3.52M 3688748
+Is this ok [y/N]: y
+
+Downloading:
+curl-devel                              793306 100%
+curl                                    148725 100%
+...
+Testing transaction
+Running transaction
+Installing/Updating: rpm-libs-4.16.1.3-9.ph4.aarch64
+Installing/Updating: rpm-4.16.1.3-9.ph4.aarch64
+...
+Complete!
+```
+
+### history undo
+
+This reverts a transaction. The parameter `--from` is mandatory, and the specified transaction will be reverted. Optionally, with the parameter `--to` a range can be specified.  Note that the range is inclusive - for example if the range is given as 2 to 4, the actions done in 2,3 and 4 will be undone.
+
+### history redo
+
+Similar to `undo`, but the actions will be done again.
+
+### Additional Considerations
+
+#### Deltas
+
+The history commands to change history deal with the total deltas between the start and target states. For each range of transactions, the intermediate states are irrelevant. For example, if one transaction installs a package and another removes it, the installed state of that package from start to end will be the same. Therefore any history command across that range will not reinstall or remove that package. If intermediate states are desired, each transaction needs to be executed one by one.
+
+#### Unresolved Packages
+
+If a package cannot be found, `tdnf` will fail with an error message. For example, when rolling back to a state before an update, the installed packages may no longer be available in the repository. In that case, it may be possible to revert by enabling additional repositories. Example:
+```
+# tdnf history rollback --to 1
+The following packages could not be resolved:
+
+curl-libs-7.82.0-1.ph4.aarch64
+rpm-libs-4.16.1.3-7.ph4.aarch64
+...
+
+The package(s) may have been moved out of the enabled repositories since the
+last time they were installed. You may be able to resolve this by enabling
+additional repositories.
+Error(1011) : No matching packages
+```
+```
+tdnf --enablerepo=photon history rollback --to 1
+
+Downgrading:
+curl-devel                               aarch64              7.82.0-1.ph4                photon               885.16k 906404
+rpm-build                                aarch64              4.16.1.3-7.ph4              photon               434.00k 444418
+...
+
+Total installed size:   4.26M 4463905
+
+Removing:
+wget                                     aarch64              1.21.3-1.ph4                @System                3.02M 3168291
+tdnf-test-cleanreq-required              aarch64              1.0.1-3                     @System                    0.00b 0
+lsof                                     aarch64              4.91-1.ph4                  @System              202.36k 207218
+libtirpc                                 aarch64              1.2.6-2.ph4                 @System              193.33k 197970
+gdb                                      aarch64              10.1-2.ph4                  @System               12.60M 13214814
+
+Total installed size:  16.01M 16788293
+Is this ok [y/N]: 
+```
+
+#### Transactions outside tdnf
+
+`tdnf` will keep track of its own transactions. However, packages may be removed or added with other tools, like `rpm`. In this case, the next time `tdnf` does a transaction this will be detected and recorded as a pseudo transaction:
+```
+# tdnf history --info --from 49 --to 49
+ID   cmd line                                 date/time.            +added / -removed
+  49 (unknown)                                Thu May 05 2022 23:38 +1 / -0
+added: gdb-10.1-2.ph4.aarch64
+```
+
+#### Dependencies
+
+For the actions `undo` and `redo`, it may be necessary to install additional dependencies, not just the packages that were changed in a transaction. For example, if a transaction that installed a single package (which was later removed) is redone, but in the meantime one of its dependencies was removed, the dependencies will be attempted to be installed again.
+
+This is not an issue for `rollback` because the entire set of packages will be restored (assuming that dependencies were satisfied at that state).
+
 ## info
 
 This command displays information about packages. It takes the same arguments as the [list](#list) command, but displays more information. Examples: 
