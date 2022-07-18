@@ -307,6 +307,12 @@ This command updates the cached binary metadata for all known repositories. Exam
 	Refreshing metadata for: 'VMware Photon Linux 1.0(x86_64)'
 	Metadata cache created.
 
+## mark _install|remove pkg_spec_
+
+Only for tdnf >= 3.4.0.
+
+Mark one or more packages as auto installed (`remove`) or unmark as auto installed (`install`).
+
 ## provides [_pkg_spec_]
 
 This command finds the packages that provide the package that you supply as an argument. Examples: 
@@ -377,6 +383,12 @@ Show packages that own the specified file.
 #### --installed
 
 Show installed packages
+
+#### --userinstalled
+
+Only for tdnf >= 3.4.0.
+
+Show user installed packages.
 
 #### --whatdepends, --whatenhances, --whatobsoletes, --whatprovides, --whatrecommends, whatrequires, --whatsuggests, --whatsupplements capability
 
