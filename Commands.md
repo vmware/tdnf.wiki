@@ -1,8 +1,12 @@
 # Commands
 
-## autoremove
+## autoremove [_pkg-spec_]
 
 Remove a package with its dependencies. This is similar to the `erase`/`remove` command, but will also remove packages that are no longer needed for this package, regardless of the `clean_requirements_on_remove` option.
+
+Only for tdnf >= 3.4.0:
+
+`autoremove` without any arguments will remove all unneeded automatically installed packages.
 
 ## check-local
 
@@ -28,7 +32,7 @@ This command checks for updates to packages. It takes no arguments. The `tdnf li
 	rpm-devel.x86_64 	4.11.2-8.ph1 	photon
 	yum.noarch      	3.4.3-3.ph1 	photon
 
-## clean
+## clean _args_
 
 This command cleans up temporary files, data, and metadata.
 
@@ -91,7 +95,7 @@ This command synchronizes the machine's RPMs with the latest version of all the 
 	Total installed size: 32.99 k
 	Is this ok [y/N]:
 
-## downgrade
+## downgrade [_pkg_spec_]
 
 This command downgrades the package that you specify as an argument to the next lower package version. Example: 
 
@@ -110,7 +114,9 @@ To downgrade to a version lower than the next one, you must specify it by name, 
 
 	tdnf downgrade boost-1.56.0-2.ph1 
 
-## erase
+`downgrade` without arguments will attempt to downgrade all packages.
+
+## erase [_pkg_spec_]
 
 This command removes the package that you specify as an argument. Example: 
 
@@ -126,7 +132,7 @@ You can also erase multiple packages:
 
 When removing a package, tdnf by default does not remove dependencies that are no longer used if they were was installed by tdnf as a dependency. You can modify the dependency removal by changing the `clean_requirements_on_remove` option in `/etc/tdnf/tdnf.conf` to `true`, or use the [autoremove](#autoremove) command.
 
-## history
+## history [_command_ ...]
 Note: only available for `tdnf` >= 3.4.0
 
 Every transaction (commands that install, update or remove packages) will be recorded in a database. The transactions can be rolled back to a past state, or a range of transactions can be undone or redone.
@@ -167,7 +173,7 @@ added: less-551-2.ph4.aarch64
 added: libtirpc-1.2.6-2.ph4.aarch64, lsof-4.91-1.ph4.aarch64
 ```
 
-### history rollback
+### history rollback --to _trans_id_
 
 This will revert to a previous state. The desired state must be specified with `--to`. Example:
 ```
@@ -193,11 +199,11 @@ Installing/Updating: rpm-4.16.1.3-9.ph4.aarch64
 Complete!
 ```
 
-### history undo
+### history undo --from _trans_id_ [_--to trans_id_]
 
 This reverts a transaction. The parameter `--from` is mandatory, and the specified transaction will be reverted. Optionally, with the parameter `--to` a range can be specified.  Note that the range is inclusive - for example if the range is given as 2 to 4, the actions done in 2,3 and 4 will be undone.
 
-### history redo
+### history redo --from _trans_id_ [_--to trans_id_]
 
 Similar to `undo`, but the actions will be done again.
 
@@ -260,7 +266,7 @@ For the actions `undo` and `redo`, it may be necessary to install additional dep
 
 This is not an issue for `rollback` because the entire set of packages will be restored (assuming that dependencies were satisfied at that state).
 
-## info
+## info [_pkg_spec_]
 
 This command displays information about packages. It takes the same arguments as the [list](#list) command, but displays more information. Examples: 
 
@@ -268,7 +274,7 @@ This command displays information about packages. It takes the same arguments as
 	tdnf info obsoletes
 	tdnf info upgrades
 
-## install
+## install [_pkg_spec_]
 
 This command takes the name of a package as its argument. It then installs the package and its dependencies. Examples: 
 
@@ -280,7 +286,7 @@ You can also install multiple packages:
 		 wget gawk irqbalance lvm2 cifs-utils c-ares distrib-compat
 	
 
-## list
+## list [_pkg_spec_]
 
 This command lists the packages of the package that you specify as the argument. The command can take one of the following arguments: `all`, `available`, `installed`, `extras`, `obsoletes`, `recent`, `upgrades`. These can also be given as options, for example `--upgrades`.
 
@@ -301,7 +307,7 @@ This command updates the cached binary metadata for all known repositories. Exam
 	Refreshing metadata for: 'VMware Photon Linux 1.0(x86_64)'
 	Metadata cache created.
 
-## provides
+## provides [_pkg_spec_]
 
 This command finds the packages that provide the package that you supply as an argument. Examples: 
 
@@ -311,7 +317,7 @@ This command finds the packages that provide the package that you supply as an a
 	docker-1.11.0-1.ph1.x86_64 : Docker
 	Repo     : @System
 
-## reinstall
+## reinstall [_pkg_spec_]
 
 This command reinstalls the packages that you specify. If some packages are unavailable or not installed, the command fails. Example: 
 
@@ -323,7 +329,7 @@ This command reinstalls the packages that you specify. If some packages are unav
 
 	Total installed size: 210.15 M
 
-## repoquery
+## repoquery [_args_]
 
 The `repoquery` command allows you to query packages from the repositories and installed packages with different criteria and output options. It can take multiple package specs as arguments. Examples:
 
@@ -439,11 +445,11 @@ download only source packages, same as `--arch src`. Incompatible with the `--ar
 download latest versions only
 
 
-## remove
+## remove [_pkg_spec_]
 
 Same as [erase](#erase).
 
-## search
+## search [_pattern_]
 
 This command searches for the attributes of packages. The argument can be the names of packages, as this example testifies: 
 
@@ -473,7 +479,7 @@ The argument of the search command can also be a keyword or a combination of key
 	bash : Bourne-Again SHell
 	bash-lang : Additional language files for bash
 
-## upgrade
+## upgrade [_pkg_spec_]
 
 This command upgrades the package or packages that you specify to an available higher version that tdnf can resolve. If the package is already the latest version, the command returns `Nothing to do`. Example: 
 
@@ -500,6 +506,8 @@ You can also run the `upgrade` command with the `refresh` option to update the c
 	Refreshing metadata for: 'VMware Photon Extras 1.0(x86_64)'
 	Refreshing metadata for: 'VMware Photon Linux 1.0(x86_64)'
 	Nothing to do.
+
+`upgrade` without arguments will upgrade all packages.
 
 ## upgrade-to
 
