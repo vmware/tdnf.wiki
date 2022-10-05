@@ -71,10 +71,10 @@ Type: **list**
 
 Default: none
 
-List of packages with versions. Packages will never be downgraded below that version. Example: `minversions=tdnf=3.1.5 foo=1.2.3`. This can also be configured with files in the directory `minversions.d` in the same directory as the config file (so usually `/etc/tdf/minversions.d`), with the the extension `.conf`. Example:
+List of packages with versions. Packages will never be downgraded below that version. Example: `minversions=tdnf=3.1.5 foo=1.2.3`. This can also be configured with files in the directory `minversions.d` in the same directory as the config file (so usually `/etc/tdnf/minversions.d`), with the the extension `.conf`. Example:
 ```
-mkdir -p /etc/tdf/minversions.d
-echo tdnf=3.1.5 > /etc/tdf/minversions.d/tdnf.conf
+mkdir -p /etc/tdnf/minversions.d
+echo tdnf=3.1.5 > /etc/tdnf/minversions.d/tdnf.conf
 ```
 
 ## noplugins
