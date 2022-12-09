@@ -14,11 +14,13 @@ skip_if_unavailable=True
 There can be multiple repositories configured in one repo config file, each one in its own section with their id (`photon-release` in the example above).
 
 ## baseurl
-Type: **string**
+Type: **list**
 
 Default: none
 
-The base url for the repository. This points to the location where the `repodata` reside. Allowed protocols are `http:`, `https:`, `ftp:`, `ftps:` and `file:`.
+The base url(s) for the repository. This points to the location where the `repodata` reside. Allowed protocols are `http:`, `https:`, `ftp:`, `ftps:` and `file:`.
+
+Since version 3.4: multiple URLs are allowed, separated by spaces. If download using one URL fails, the next one will be tried.
 
 The URL can contain the variables `$releasever` and `$basearch`, which refer to the current release of the distribution (for example `4.0`), and the architecture (for example `x86_64` or `aarch64`).
 
