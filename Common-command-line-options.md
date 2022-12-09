@@ -74,6 +74,10 @@ Minimize output messages.
 
 Specify the release version of the distribution. By default this will be taken from the package that provides `system-release` (unless otherwise configured), if installed. Setting this is useful to install when using `--installroot`.
 
+## --skip-broken
+
+Skip failures for example if a package is not available or has broken dependencies.
+
 ## --version
 
 Display the tdnf version.
