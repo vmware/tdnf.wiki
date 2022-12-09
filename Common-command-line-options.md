@@ -1,5 +1,9 @@
 # Common command line options
 
+## --alldeps
+
+Only valid together with `--downloadonly` (see below). Downloads all dependencies for a package, regardless whether they are installed.
+
 ## --allowerasing
 
 Allow removing of packages when resolving.
