@@ -77,9 +77,10 @@ mkdir -p /etc/tdnf/minversions.d
 echo tdnf=3.1.5 > /etc/tdnf/minversions.d/tdnf.conf
 ```
 
-## noplugins
+## plugins
+Type: boolean
 
-If set, plugins are disabled.
+If set, plugins are enabled. This is needed for plugins since they are disabled by default.
 
 ## pluginpath
 Type: **string**
