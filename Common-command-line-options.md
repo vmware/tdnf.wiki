@@ -82,6 +82,10 @@ Specify the release version of the distribution. By default this will be taken f
 
 Skip failures for example if a package is not available or has broken dependencies.
 
+## --testonly
+
+Test rpm transactions only but do not do any install.
+
 ## --version
 
 Display the tdnf version.
