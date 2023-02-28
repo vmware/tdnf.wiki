@@ -74,6 +74,18 @@ Do not verify gpg signatures of packages.
 
 Minimize output messages.
 
+## --repofrompath=_repoid_,_baseurl_
+
+Add a repository with the id _repoid_ and the `baseurl` _baseurl_. This is equivalent to adding a repository with the _repoid_ and the _baseurl_. The repository can be referenced with the _id_, for example with `--repoid`.
+
+Example: `tdnf repofrompath=local,file:///usr/src/photon/RPMS --repoid=local install lsof` to install packages from `usr/src/photon/RPMS` (after calling `createrepo /usr/src/photon/RPMS`).
+
+Can be used multiple times to add multiple repositories.
+
+## --repoid _id_, --repo _id_
+
+Select a particular repository by its id. For example `--repoid=photon` is equivalent to `--disablerepo=* --enablerepo=photon`. Can be specified multiple times.
+
 ## --releasever
 
 Specify the release version of the distribution. By default this will be taken from the package that provides `system-release` (unless otherwise configured), if installed. Setting this is useful to install when using `--installroot`.
