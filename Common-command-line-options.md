@@ -74,6 +74,14 @@ Do not verify gpg signatures of packages.
 
 Minimize output messages.
 
+## --repofromdir=_repoid_,_directory_
+
+Add a repository from a directory without metadata. Similar to `--repofrompath`, but without repodata.
+
+Example: `tdnf repofrompath=local,/usr/src/photon/RPMS --repoid=local install lsof` to install packages from `usr/src/photon/RPMS` (there is no need to call `createrepo /usr/src/photon/RPMS`).
+
+Note that this is not efficient for large repositories, in which case `--repofrompath` should be used.
+
 ## --repofrompath=_repoid_,_baseurl_
 
 Add a repository with the id _repoid_ and the `baseurl` _baseurl_. This is equivalent to adding a repository with the _repoid_ and the _baseurl_. The repository can be referenced with the _id_, for example with `--repoid`.
