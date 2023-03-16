@@ -16,6 +16,10 @@ Answer `y` (yes) yo all questions, for non-interactive invocations of tdnf.
 
 Insist on installing the latest version of a package when upgrading. Fail if that is not possible. Otherwise, tdnf would use the next best version.
 
+## --builddeps
+
+When given with the `install` command, download and install the build dependencies instead of the binary package. See also the `--source` option.
+
 ## --cacheonly, -C
 
 Do not download metadata and use the cached metadata instead, even if expired.
@@ -97,6 +101,10 @@ Select a particular repository by its id. For example `--repoid=photon` is equiv
 ## --releasever
 
 Specify the release version of the distribution. By default this will be taken from the package that provides `system-release` (unless otherwise configured), if installed. Setting this is useful to install when using `--installroot`.
+
+## --source
+
+When given with the `install` command, download and install the source package instead of the binary package.  See also the `--builddeps` option.
 
 ## --skip-broken
 
