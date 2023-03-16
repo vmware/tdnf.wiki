@@ -364,6 +364,10 @@ There are two groups of options: "select" and "query" options. The former filter
 
 ### select options
 
+#### --arch
+
+Select architecture. Can be given multiple times.
+
 #### --available
 
 Show available packages, that is packages that are in the repositories.
