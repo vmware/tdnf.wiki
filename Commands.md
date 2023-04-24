@@ -311,7 +311,7 @@ This command updates the cached binary metadata for all known repositories. Exam
 
 Only for tdnf >= 3.4.0.
 
-Mark one or more packages as auto installed (`remove`) or unmark as auto installed (`install`).
+Mark one or more packages as auto installed (remove) or unmark as auto installed (install), which means it is user-installed. This will be used to determine if this package will be removed on autoinstall.
 
 ## provides [_pkg_spec_]
 
