@@ -416,6 +416,10 @@ List all files of selected packages.
 
 List specified dependencies.
 
+#### --source
+
+Show the source package name.
+
 ## reoposync
 
 This synchronizes a remote repository with a local one. By default, all packages will be downloaded to a local directory, unless they already exist. Optionally, metadata will be downloaded as well.
