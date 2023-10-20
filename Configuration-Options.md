@@ -130,9 +130,16 @@ There are also configurations in sub directories under `/etc/tdnf`.
 
 ## Package Locks
 
-Package locks are configured in `/etc/tdnf/locks.d`. There can be multiple files with multiple lines each with one package name per line.
+Package locks are configured in `/etc/tdnf/locks.d` in files with the extension `.conf`. There can be multiple files with multiple lines each with one package name per line.
 
 A "locked" package can not be removed, upgraded or downgraded. It has no effect when it is not installed, and can be installed. After it is installed however it will be locked.
+
+For example, to lock the current linux package, do:
+```
+mkdir -p /etc/tdnf/locks.d
+echo linux > /etc/tdnf/locks.d/linux.conf
+```
+Note that the file name needs to have the extension `.conf` or it will be ignored.
 
 ## Minimal Versions
 
