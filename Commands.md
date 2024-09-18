@@ -529,6 +529,10 @@ You can also run the `update` command with the `refresh` option to update the ca
 
 `update` without arguments will upgrade all packages.
 
+## updateinfo
+
+Display info about security updates. `tdnf updateinfo` will just show the number of security notices. Use the options `--list` or `--info` to show more information.
+
 ## upgrade
 
 An alias for `update`, see above.
