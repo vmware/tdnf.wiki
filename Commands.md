@@ -533,6 +533,33 @@ You can also run the `update` command with the `refresh` option to update the ca
 
 Display info about security updates. `tdnf updateinfo` will just show the number of security notices. Use the options `--list` or `--info` to show more information.
 
+Examples:
+```
+root [ / ]# tdnf updateinfo
+Refreshing metadata for: 'VMware Photon Linux 5.0 (aarch64) Updates'
+photon-updates                            3570 100%
+photon-updates                          573850 100%
+photon-updates                         2354807 100%
+photon-updates                            5998 100%
+photon-updates                          256331 100%
+5 Security notice(s)
+
+root [ / ]# tdnf updateinfo --list
+patch:PHSA-2024-5.0-0342 Security nss-libs-3.78-9.ph5.aarch64.rpm
+patch:PHSA-2024-5.0-0355 Security krb5-1.20.2-4.ph5.aarch64.rpm
+patch:PHSA-2024-5.0-0364 Security expat-libs-2.6.0-3.ph5.aarch64.rpm
+patch:PHSA-2024-5.0-0345 Security curl-libs-8.7.1-3.ph5.aarch64.rpm
+patch:PHSA-2024-5.0-0345 Security curl-8.7.1-3.ph5.aarch64.rpm
+
+root [ / ]# tdnf updateinfo --info 
+       Name : nss-libs-3.78-9.ph5.aarch64.rpm
+  Update ID : patch:PHSA-2024-5.0-0342
+       Type : Security
+    Updated : Wed Aug  7 19:29:41 2024
+Needs Reboot: 0
+...
+```
+
 ## upgrade
 
 An alias for `update`, see above.
