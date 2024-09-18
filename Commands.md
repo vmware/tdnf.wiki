@@ -499,11 +499,11 @@ The argument of the search command can also be a keyword or a combination of key
 	bash : Bourne-Again SHell
 	bash-lang : Additional language files for bash
 
-## upgrade [_pkg_spec_]
+## update [_pkg_spec_]
 
 This command upgrades the package or packages that you specify to an available higher version that tdnf can resolve. If the package is already the latest version, the command returns `Nothing to do`. Example: 
 
-	tdnf upgrade boost
+	tdnf update boost
 
 	Upgrading:
 	boost                                 x86_64        1.60.0-1.ph1              8.11 M
@@ -518,16 +518,20 @@ This command upgrades the package or packages that you specify to an available h
 
 	Complete!
 
-You can also run the `upgrade` command with the `refresh` option to update the cached metadata with the latest information from the repositories. The following example refreshes the metadata and then checks for a new version of tdnf but does not find one, so tdnf takes no action: 
+You can also run the `update` command with the `refresh` option to update the cached metadata with the latest information from the repositories. The following example refreshes the metadata and then checks for a new version of tdnf but does not find one, so tdnf takes no action: 
 
-	tdnf upgrade tdnf --refresh
+	tdnf update tdnf --refresh
 	Refreshing metadata for: 'VMware Lightwave 1.0(x86_64)'
 	Refreshing metadata for: 'VMware Photon Linux 1.0(x86_64)Updates'
 	Refreshing metadata for: 'VMware Photon Extras 1.0(x86_64)'
 	Refreshing metadata for: 'VMware Photon Linux 1.0(x86_64)'
 	Nothing to do.
 
-`upgrade` without arguments will upgrade all packages.
+`update` without arguments will upgrade all packages.
+
+## upgrade
+
+An alias for `update`, see above.
 
 ## upgrade-to
 
