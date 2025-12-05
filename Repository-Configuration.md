@@ -66,6 +66,12 @@ Type: **integer**
 
 Default: 0
 
+## mirrorlist
+
+Fetch mirror list if set. Variables in the `mirrorlist` link will be expanded, just like for `baseurl`. The downloaded list file will be reused, but expires after the same time as meta data expires. URLs will be tried in order - this is the same behavior as if all URLs were set directly with baseurl.
+
+Supported in 3.6.x and later.
+
 ## name
 Type: **string**
 
