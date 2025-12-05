@@ -38,6 +38,8 @@ Default: `true`
  
 Whether to check packages for their gpg signature. If enabled, `gpgkey` needs to be set.
 
+This option can be set in the main config (`/etc/tdnf/tdnf.conf`), or per repository. The setting in the main configuration, if present, sets the default for all repositories, but that can be overridden in any repository configuration. The command line option `--nogpgcheck` overrides any configuration option.
+
 ## gpgkey
 Type: **list**
 
