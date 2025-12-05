@@ -335,90 +335,214 @@ This command reinstalls the packages that you specify. If some packages are unav
 
 	Total installed size: 210.15 M
 
-## repoquery [_args_]
+## repoquery
 
-The `repoquery` command allows you to query packages from the repositories and installed packages with different criteria and output options. It can take multiple package specs as arguments. Examples:
+The `repoquery` command is a tool for querying package repositories and installed packages. It allows you to search for packages, examine their metadata, dependencies, and relationships without installing or modifying them.
 
-```
-$ tdnf repoquery vim 
-vim-8.2.4925-1.ph4.aarch64
-vim-8.2.1361-1.ph4.aarch64
+### Basic Syntax
 
-$ tdnf repoquery vim*
-vim-8.2.4925-1.ph4.aarch64
-vim-8.2.1361-1.ph4.aarch64
-vim-extra-8.2.4925-1.ph4.aarch64
-vim-extra-8.2.1361-1.ph4.aarch64
-
-$ tdnf repoquery --installed vim
-vim-8.2.4925-1.ph4.aarch64
-
-$ tdnf repoquery --requires vim
-ld-linux-aarch64.so.1()(64bit)
-ld-linux-aarch64.so.1(GLIBC_2.17)(64bit)
-libc.so.6(GLIBC_2.17)(64bit)
-...
+```bash
+tdnf repoquery [OPTIONS] [PACKAGE_SPEC...]
 ```
 
-There are two groups of options: "select" and "query" options. The former filters the list of packages, the latter controls what is displayed.
+### Select Options
 
-### select options
+These options determine which packages to query:
 
-#### --arch
+#### Package Source Selection
 
-Select architecture. Can be given multiple times.
+- `--available` - Query packages available in repositories (default behavior)
+- `--installed` - Query only installed packages
+- `--userinstalled` - Query only user-installed packages (not dependencies)
+- `--extras` - Query packages installed but not available in any repository
+- `--upgrades` - Query packages that have available upgrades
+- `--duplicates` - Query packages with multiple versions installed
 
-#### --available
+#### Architecture and File Filtering
 
-Show available packages, that is packages that are in the repositories.
+- `--arch ARCH` - Limit query to specific architecture(s)
+- `--file FILE` - Query packages that contain the specified file
 
-#### --duplicates
+#### Dependency Queries
 
-Show duplicate installed packages.
+These options find packages based on their dependency relationships:
 
-#### --extras
-
-Show packages that are installed but not in any repositories.
-
-#### --file _file_
-
-Show packages that own the specified file.
-
-#### --installed
-
-Show installed packages
-
-#### --userinstalled
-
-Only for tdnf >= 3.4.0.
-
-Show user installed packages.
-
-#### --whatdepends, --whatenhances, --whatobsoletes, --whatprovides, --whatrecommends, whatrequires, --whatsuggests, --whatsupplements capability
-
-Show packages that have the specified dependency on `capability`. Example:
-```
-$ tdnf repoquery --whatrequires vim
-minimal-0.1-6.ph4.aarch64
-vim-extra-8.2.4925-1.ph4.aarch64
-minimal-0.1-4.ph4.aarch64
-```
+- `--whatprovides CAPABILITY` - Find packages that provide the specified capability
+- `--whatrequires CAPABILITY` - Find packages that require the specified capability
+- `--whatobsoletes CAPABILITY` - Find packages that obsolete the specified capability
+- `--whatconflicts CAPABILITY` - Find packages that conflict with the specified capability
+- `--whatrecommends CAPABILITY` - Find packages that recommend the specified capability
+- `--whatsuggests CAPABILITY` - Find packages that suggest the specified capability
+- `--whatsupplements CAPABILITY` - Find packages that supplement the specified capability
+- `--whatenhances CAPABILITY` - Find packages that enhance the specified capability
+- `--whatdepends CAPABILITY` - Find packages that have any dependency on the specified capability
 
 ### Query Options
 
-By default the selected packages will be listed. The output can be changed with these options:
+These options control what information is displayed about the selected packages:
 
-#### --list
+#### Basic Information
 
-List all files of selected packages.
+- `--list` - List files contained in the package
+- `--changelogs` - Show package changelog information
+- `--location` - Show package download location/URL
+- `--source` - Show source package information
 
-#### --depends, --enhances, --obsoletes, --provides, --recommends, requires, requires-pre, --suggests, --supplements
+#### Dependency Information
 
-List specified dependencies.
+- `--provides` - Show what capabilities the package provides
+- `--requires` - Show what the package requires
+- `--requires-pre` - Show pre-installation requirements
+- `--obsoletes` - Show what the package obsoletes
+- `--conflicts` - Show what the package conflicts with
+- `--recommends` - Show what the package recommends
+- `--suggests` - Show what the package suggests
+- `--supplements` - Show what the package supplements
+- `--enhances` - Show what the package enhances
+- `--depends` - Show all dependency information
 
-#### --source
+#### Custom Output Format
 
-Show the source package name.
+- `--qf FORMAT` or `--queryformat FORMAT` - Use custom format string for output
+
+#### Query Format Tags
+
+When using `--qf`, you can use these format tags:
+
+##### Basic Package Information
+- `%{name}` - Package name
+- `%{version}` - Package version
+- `%{release}` - Package release
+- `%{evr}` - Epoch:Version-Release
+- `%{arch}` - Package architecture
+
+##### Size Information
+- `%{size}` - Package size
+- `%{downloadsize}` - Download size
+- `%{installsize}` - Installed size
+
+##### Descriptive Information
+- `%{summary}` - Package summary
+- `%{description}` - Package description
+- `%{license}` - Package license
+- `%{url}` - Package homepage URL
+
+##### Source Information
+- `%{sourcename}` - Source package name
+- `%{sourcerpm}` - Source RPM name
+
+##### Repository Information
+- `%{reponame}` - Repository name
+- `%{location}` - Package location/URL
+
+##### Dependency Information
+- `%{provides}` - What the package provides
+- `%{requires}` - What the package requires
+- `%{obsoletes}` - What the package obsoletes
+- `%{conflicts}` - What the package conflicts with
+- `%{recommends}` - What the package recommends
+- `%{suggests}` - What the package suggests
+- `%{supplements}` - What the package supplements
+- `%{enhances}` - What the package enhances
+
+### Examples
+
+#### Basic Package Queries
+
+```bash
+##### List all available packages
+tdnf repoquery
+
+##### Query specific package
+tdnf repoquery vim
+
+##### Query installed packages only
+tdnf repoquery --installed
+
+##### Query packages available for upgrade
+tdnf repoquery --upgrades
+```
+
+#### Dependency Queries
+
+```bash
+##### Find what provides a specific file
+tdnf repoquery --whatprovides /bin/bash
+
+##### Find what requires a specific package
+tdnf repoquery --whatrequires glibc
+
+##### Show all dependencies of a package
+tdnf repoquery --depends vim
+```
+
+#### File and Architecture Queries
+
+```bash
+##### Find packages containing a specific file
+tdnf repoquery --file /usr/bin/python3
+
+##### Query packages for specific architecture
+tdnf repoquery --arch x86_64
+```
+
+#### Custom Output Format
+
+```bash
+##### Show package name and version
+tdnf repoquery --qf "%{name}-%{version}" vim
+
+##### Show detailed package information
+tdnf repoquery --qf "Name: %{name}\nVersion: %{evr}\nArch: %{arch}\nRepo: %{reponame}\n" vim
+
+##### Show package with its dependencies
+tdnf repoquery --qf "%{name}: %{requires}" vim
+```
+
+#### Package Information Queries
+
+```bash
+##### List files in a package
+tdnf repoquery --list vim
+
+##### Show package changelog
+tdnf repoquery --changelogs vim
+
+##### Show package download location
+tdnf repoquery --location vim
+
+##### Show what a package provides
+tdnf repoquery --provides vim
+```
+
+#### Advanced Queries
+
+```bash
+##### Find duplicate packages
+tdnf repoquery --duplicates
+
+##### Find orphaned packages (extras)
+tdnf repoquery --extras
+
+##### Find user-installed packages
+tdnf repoquery --userinstalled
+
+##### Combine options: find user-installed packages with upgrades available
+tdnf repoquery --userinstalled --upgrades
+```
+
+### Notes
+
+- Package specifications can include wildcards (e.g., `vim*`)
+- Multiple architectures can be specified with `--arch` by using the option multiple times
+- The `--qf` option supports escape sequences like `\n` for newlines and `\t` for tabs
+
+### Related Commands
+
+- `tdnf search` - Search for packages by name or description
+- `tdnf info` - Show detailed information about specific packages
+- `tdnf list` - List packages with basic information
+- `tdnf provides` - Find packages that provide specific files or capabilities
 
 ## reoposync
 
@@ -463,7 +587,6 @@ download only source packages, same as `--arch src`. Incompatible with the `--ar
 ### --newest-only
 
 download latest versions only
-
 
 ## remove [_pkg_spec_]
 
