@@ -54,12 +54,20 @@ Determines whether packages will be checked for their gpg signature.
 
 This option can be set in the main config (`/etc/tdnf/tdnf.conf`), or per repository. The setting in the main configuration, if present, sets the default for all repositories, but that can be overridden in any repository configuration. The command line option `--nogpgcheck` overrides any configuration option.
 
+## installonlypkgs
+
+Set to a list of package names that can be installed at the same time with multiple versions.
+
+Supported in 3.6.x. and later.
+
 ## installonly_limit
 Type: **integer**
 
-**Currently not implemented!**
+Default: 3
 
 Number of concurrently install only packages.
+
+Supported in 3.6.x. and later.
 
 ## keepcache
 Type: **boolean**
