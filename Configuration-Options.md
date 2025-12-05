@@ -48,9 +48,11 @@ List of packages to be excluded from any operations. Packages in this list will 
 ## gpgcheck
 Type: **boolean**
 
-Default: `false`
+Default: `true`
 
 Determines whether packages will be checked for their gpg signature.
+
+This option can be set in the main config (`/etc/tdnf/tdnf.conf`), or per repository. The setting in the main configuration, if present, sets the default for all repositories, but that can be overridden in any repository configuration. The command line option `--nogpgcheck` overrides any configuration option.
 
 ## installonly_limit
 Type: **integer**
