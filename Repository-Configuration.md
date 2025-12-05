@@ -109,6 +109,32 @@ Skip downloading metadata parts. This will affect download and processing times 
 * `skip_md_other=1` will disable download of misc data, mainly changelog data of packages. This will affect `repoquery` queries for changelogs.
 * `skip_md_updateinfo=1` will disable downloading update info data, affecting the output of the `updateinfo` command.
 
+## snapshot
+Type: **string**
+
+Default: none
+
+Set to a file or URL that contains a "snapshot". This file is simply a list of packages from the repository that will be considered, that is only those will be installable or even visible.
+
+The snapshot file needs to be a list of package names with versions, in the form <name>=<evr>, like pkg-name=1.2-4.ph5, one on each line.
+
+Example to create a snapshot of today, assuming `photon-updates` contains just the latest current versions:
+
+With `tdnf` >= 3.6.0
+```
+tdnf repoquery --repoid=photon-updates --available --qf "%{name}=%{evr}" > snapshot-20250425.list
+```
+or
+```
+tdnf list --repoid photon-updates --available -j | jq -r '.[] | [.Name, .Evr] | join("=")' > snapshot-20250425.list
+```
+Or create a list of all installed packages, for example to reproduce the current set of installed packages in another host:
+```
+tdnf repoquery --installed --qf "%{name}=%{evr}" > snapshot.list
+```
+
+Supported in 3.6.1 and starting with 3.5.13 for local files, and full URL support for 3.5.14 and 3.6.2 and later.
+
 ## sslcacert
 Type: **string**
 
