@@ -93,6 +93,8 @@ Default: 50
 
 The priority for the repository. Repositories will be ordered using this number, and those with a lower number will be preferred.
 
+A package in a repository with lower priority value (preferred) will be used even if there is a package with the same name in a less preferred  repository.
+
 ## retries
 Type: **integer**
 
